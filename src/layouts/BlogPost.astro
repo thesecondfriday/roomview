@@ -1,0 +1,47 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  category: string;
+}
+
+const { title, description, pubDate, updatedDate, category } = Astro.props;
+
+const categoryLabels: Record<string, string> = {
+  "furniture-fit": "Furniture Fit",
+  "ar-comparison": "AR Comparison",
+  "pinterest-trends": "Pinterest Trends",
+  "buying-guides": "Buying Guides",
+};
+---
+
+<BaseLayout title={title} description={description} ogType="article" pubDate={pubDate}>
+  <article class="mx-auto max-w-2xl px-6 py-16">
+    <header class="mb-10">
+      <p class="mb-3 text-sm font-medium text-indigo-600">
+        {categoryLabels[category] ?? category}
+      </p>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+      <div class="mt-4 flex items-center gap-3 text-sm text-gray-500">
+        <time datetime={pubDate.toISOString()}>
+          {pubDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+        </time>
+        {updatedDate && (
+          <span>
+            · Updated{" "}
+            <time datetime={updatedDate.toISOString()}>
+              {updatedDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+            </time>
+          </span>
+        )}
+      </div>
+    </header>
+    <div class="prose prose-gray max-w-none">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

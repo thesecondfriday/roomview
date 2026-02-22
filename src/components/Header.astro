@@ -1,0 +1,26 @@
+---
+const navLinks = [
+  { label: "Blog", href: "/blog" },
+];
+---
+
+<header class="border-b border-gray-100">
+  <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+    <a href="/" class="text-lg font-bold tracking-tight">
+      RoomView
+    </a>
+    <div class="flex items-center gap-6">
+      {navLinks.map((link) => (
+        <a href={link.href} class="text-sm text-gray-600 hover:text-gray-900">
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="#waitlist"
+        class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+      >
+        Join Waitlist
+      </a>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  category: string;
+  slug: string;
+}
+
+const { title, description, pubDate, category, slug } = Astro.props;
+
+const categoryLabels: Record<string, string> = {
+  "furniture-fit": "Furniture Fit",
+  "ar-comparison": "AR Comparison",
+  "pinterest-trends": "Pinterest Trends",
+  "buying-guides": "Buying Guides",
+};
+---
+
+<article class="group">
+  <a href={`/blog/${slug}`} class="block">
+    <p class="text-xs font-medium text-indigo-600">
+      {categoryLabels[category] ?? category}
+    </p>
+    <h3 class="mt-2 text-lg font-semibold group-hover:text-indigo-600">
+      {title}
+    </h3>
+    <p class="mt-2 text-sm leading-relaxed text-gray-600">
+      {description}
+    </p>
+    <time datetime={pubDate.toISOString()} class="mt-3 block text-xs text-gray-400">
+      {pubDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+    </time>
+  </a>
+</article>

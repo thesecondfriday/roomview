@@ -1,0 +1,40 @@
+---
+/**
+ * Plain HTML form that posts to ConvertKit or Buttondown.
+ * Replace the `action` URL with your actual form endpoint.
+ * Zero client-side JavaScript.
+ */
+---
+
+<section id="waitlist" class="bg-gray-50 py-20">
+  <div class="mx-auto max-w-xl px-6 text-center">
+    <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
+      Get early access
+    </h2>
+    <p class="mt-3 text-gray-600">
+      Be first to preview furniture in your space. We'll let you know when RoomView launches on iOS.
+    </p>
+    <form
+      action="https://app.convertkit.com/forms/YOUR_FORM_ID/subscriptions"
+      method="post"
+      class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center"
+    >
+      <label for="email-input" class="sr-only">Email address</label>
+      <input
+        id="email-input"
+        type="email"
+        name="email_address"
+        required
+        placeholder="you@example.com"
+        class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm placeholder-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 sm:w-72"
+      />
+      <button
+        type="submit"
+        class="rounded-lg bg-indigo-600 px-6 py-3 text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+      >
+        Join the Waitlist
+      </button>
+    </form>
+    <p class="mt-3 text-xs text-gray-500">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>

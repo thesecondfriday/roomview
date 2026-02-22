@@ -1,0 +1,57 @@
+---
+const currentYear = new Date().getFullYear();
+
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { label: "How It Works", href: "/#how-it-works" },
+      { label: "Blog", href: "/blog" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "#" },
+      { label: "Contact", href: "#" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy", href: "#" },
+      { label: "Terms", href: "#" },
+    ],
+  },
+];
+---
+
+<footer class="border-t border-gray-100 bg-gray-50">
+  <div class="mx-auto max-w-5xl px-6 py-12">
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+      <div>
+        <p class="text-sm font-bold tracking-tight">RoomView</p>
+        <p class="mt-2 text-sm text-gray-500">
+          Preview furniture from any store in your real room.
+        </p>
+      </div>
+      {columns.map((col) => (
+        <div>
+          <p class="text-sm font-semibold text-gray-900">{col.title}</p>
+          <ul class="mt-3 space-y-2">
+            {col.links.map((link) => (
+              <li>
+                <a href={link.href} class="text-sm text-gray-500 hover:text-gray-700">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="mt-10 border-t border-gray-200 pt-6 text-center text-xs text-gray-500">
+      &copy; {currentYear} RoomView. All rights reserved.
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,41 @@
+---
+const steps = [
+  {
+    number: "1",
+    title: "Find furniture anywhere",
+    description:
+      "Browse any retailer, save from Pinterest, or paste a product link. RoomView works across stores — not just one catalog.",
+  },
+  {
+    number: "2",
+    title: "Point your phone at your room",
+    description:
+      "Using LiDAR and ARKit, RoomView maps your actual space — walls, floors, lighting — in seconds.",
+  },
+  {
+    number: "3",
+    title: "See it in place before you buy",
+    description:
+      "Preview the piece at true scale in your room. Walk around it. Compare options. Buy with confidence.",
+  },
+];
+---
+
+<section id="how-it-works" class="py-20">
+  <div class="mx-auto max-w-5xl px-6">
+    <h2 class="text-center text-2xl font-bold tracking-tight sm:text-3xl">
+      How it works
+    </h2>
+    <div class="mt-14 grid gap-10 sm:grid-cols-3">
+      {steps.map((step) => (
+        <div>
+          <div class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-50 text-sm font-bold text-indigo-600">
+            {step.number}
+          </div>
+          <h3 class="mt-4 text-lg font-semibold">{step.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600">{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

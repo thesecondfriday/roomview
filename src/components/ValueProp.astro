@@ -1,0 +1,40 @@
+---
+const features = [
+  {
+    title: "Cross-retailer AR",
+    description:
+      "IKEA Place only shows IKEA. Wayfair only shows Wayfair. RoomView works with furniture from any store — one app for everything you're actually considering.",
+  },
+  {
+    title: "Pinterest to your room",
+    description:
+      "Found a piece on Pinterest you love? RoomView bridges the gap from inspiration to reality. Go from a pin to a true-scale AR preview in your space.",
+  },
+  {
+    title: "Accurate room mapping",
+    description:
+      "Built for iPhone LiDAR. RoomView captures real room dimensions, lighting, and surfaces — so what you see on screen matches what you'll see in person.",
+  },
+];
+---
+
+<section class="bg-gray-50 py-20">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
+        The furniture preview that should have existed years ago
+      </h2>
+      <p class="mt-4 text-gray-600">
+        Existing AR tools lock you into a single retailer's catalog. RoomView lets you preview furniture from anywhere — the way you actually shop.
+      </p>
+    </div>
+    <div class="mt-14 grid gap-10 sm:grid-cols-3">
+      {features.map((feature) => (
+        <div>
+          <h3 class="text-lg font-semibold">{feature.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gray-600">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
