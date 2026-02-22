@@ -1,22 +1,20 @@
 import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
+import { getPosts } from "../lib/wordpress";
 import type { APIContext } from "astro";
 
 export async function GET(context: APIContext) {
-  const posts = await getCollection("blog");
+  const posts = await getPosts();
 
   return rss({
     title: "RoomView Blog",
     description:
       "Furniture fit guidance, AR comparisons, and buying confidence content.",
     site: context.site!.toString(),
-    items: posts
-      .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-      .map((post) => ({
-        title: post.data.title,
-        pubDate: post.data.pubDate,
-        description: post.data.description,
-        link: `/blog/${post.id}/`,
-      })),
+    items: posts.map((post) => ({
+      title: post.title,
+      pubDate: post.pubDate,
+      description: post.description,
+      link: `/blog/${post.slug}/`,
+    })),
   });
 }

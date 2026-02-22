@@ -1,8 +1,7 @@
 ---
 /**
- * Plain HTML form that posts to ConvertKit or Buttondown.
- * Replace the `action` URL with your actual form endpoint.
- * Zero client-side JavaScript.
+ * Plain HTML form that posts to /api/waitlist (Supabase).
+ * Zero client-side JavaScript. Redirects to /waitlist/thanks on success.
  */
 ---
 
@@ -15,7 +14,7 @@
       Be first to preview furniture in your space. We'll let you know when RoomView launches on iOS.
     </p>
     <form
-      action="https://app.convertkit.com/forms/YOUR_FORM_ID/subscriptions"
+      action="/api/waitlist"
       method="post"
       class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center"
     >
@@ -23,7 +22,7 @@
       <input
         id="email-input"
         type="email"
-        name="email_address"
+        name="email"
         required
         placeholder="you@example.com"
         class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm placeholder-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 sm:w-72"
