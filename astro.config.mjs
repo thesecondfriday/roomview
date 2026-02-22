@@ -4,7 +4,7 @@ import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 
 export default defineConfig({
-  site: "https://roomview.app",
+  site: "https://getdeco.io",
   adapter: vercel(),
   integrations: [sitemap()],
   vite: {

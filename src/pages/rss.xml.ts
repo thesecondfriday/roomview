@@ -6,7 +6,7 @@ export async function GET(context: APIContext) {
   const posts = await getPosts();
 
   return rss({
-    title: "RoomView Blog",
+    title: "Deco Blog",
     description:
       "Furniture fit guidance, AR comparisons, and buying confidence content.",
     site: context.site!.toString(),

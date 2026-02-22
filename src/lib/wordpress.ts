@@ -2,10 +2,10 @@
  * WordPress REST API client for fetching blog posts at build time.
  *
  * Set the WORDPRESS_URL environment variable to your WordPress site URL.
- * Example: WORDPRESS_URL=https://cms.roomview.app
+ * Example: WORDPRESS_URL=https://cms.getdeco.io
  */
 
-const WP_URL = import.meta.env.WORDPRESS_URL || "https://cms.roomview.app";
+const WP_URL = import.meta.env.WORDPRESS_URL || "https://cms.getdeco.io";
 
 export interface WPPost {
   id: number;
